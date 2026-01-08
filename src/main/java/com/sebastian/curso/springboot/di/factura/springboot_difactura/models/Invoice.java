@@ -5,9 +5,15 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.annotation.RequestScope;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 
 
 @Component
+@RequestScope
+// @JsonIgnoreProperties({"targetSource","advisors"})
 public class Invoice {
 
     @Autowired
@@ -18,6 +24,20 @@ public class Invoice {
 
     @Autowired
     private List<Item> items;
+
+    @PostConstruct
+    public void init(){
+        //Se va a ejecutar justo despues del constructor cuando tenga todos los valores asignados
+        System.out.println("Creando el componente de la factura");
+        client.setName(client.getName().concat(" Ignacio"));
+    }
+
+    @PreDestroy
+    public void destroy(){
+        //Se va a ejecutar justo antes de destruir el bean como por ejemplo al apagar la aplicacion
+        System.out.println("Destruyendo el componente de la factura");
+    }
+
 
     public Client getClient() {
         return client;
